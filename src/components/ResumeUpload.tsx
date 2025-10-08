@@ -48,7 +48,7 @@ export default function ResumeUpload({ setFile }: Props) {
             onChange={handleFileChange}
           />
           <span className="upload-area-icon">📂</span>
-          <span className="upload-area-title">Drag file(s) here to upload.</span>
+          <span className="upload-area-title">Drag Resume here to upload.</span>
           <span className="upload-area-description">
             Alternatively, select a file by <br />
             <strong>clicking here</strong>
@@ -63,11 +63,11 @@ export default function ResumeUpload({ setFile }: Props) {
               width="20"
               height="20"
               viewBox="0 0 24 24"
-              fill="#1cc972"
+              fill="#56b887ff"
             >
               <path d="M20.285 6.709l-11.025 11.025-5.545-5.546 1.414-1.414 4.131 4.131 9.611-9.611z"/>
             </svg>
-            <span style={{ fontWeight: "bold", color: "#1cc972" }}>{fileName}</span>
+            <span style={{ fontWeight: "bold", color: "#4576e9ff" }}>{fileName}</span>
           </div>
         )}
       </div>

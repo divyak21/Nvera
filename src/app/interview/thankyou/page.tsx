@@ -45,7 +45,8 @@ export default function ThankYouPage() {
     <div
       style={{
         height: "100vh",
-        backgroundColor: "#111827",
+        background: "#020024",
+        background: "linear-gradient(90deg, rgba(2, 0, 36, 1) 12%, rgba(17, 17, 107, 1) 69%, rgba(6, 6, 31, 1) 100%)",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -70,11 +71,11 @@ export default function ThankYouPage() {
           fontSize: "1rem",
         }}
       >
-        <p><strong>Interview Summary:</strong></p>
+        <h3><strong>Interview Summary</strong></h3>
         <p>Tab switches detected: {switchLog.length}</p>
         <ul>
           {switchLog.map((log, i) => (
-            <li key={i}>• {log.time}</li>
+            <li key={i}> {log.time}</li>
           ))}
         </ul>
       </div>

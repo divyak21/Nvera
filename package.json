@@ -11,10 +11,14 @@
   "dependencies": {
     "@headlessui/react": "^2.2.9",
     "@heroicons/react": "^2.2.0",
+    "@vapi-ai/web": "^2.4.0",
+    "express": "^5.1.0",
     "face-api.js": "^0.22.2",
     "lucide-react": "^0.544.0",
+    "multer": "^2.0.2",
     "next": "15.5.4",
     "nodemailer": "^7.0.6",
+    "pdf-parse": "^2.2.1",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },

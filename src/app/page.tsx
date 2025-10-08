@@ -21,27 +21,28 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="hero-section">
-      <div className="hero-content animate-fade-in">
-        <h1 className="hero-title">NVERA</h1>
-        <p className="hero-subtitle">
-          {/* Your personal AI-powered interview experience. */}
-          Nisum Virtual Evaluation & Recruitment Assistant
- 
-        </p>
-        {/* <button className="primary pulse">Start Interview</button> */}
-      </div>
-    </section>
+        <div className="hero-content animate-fade-in">
+          <h1 className="hero-title">
+            <img
+              src="https://www.nisum.com/hs-fs/hubfs/WP3%20-%20Home%20Page/wp3-%20%20business%20agility/Nisum-gif.gif?width=200&height=200&name=Nisum-gif.gif"
+              alt="Nisum Logo"
+              className="logo-in-title"
+              style={{ width: "90px", height: "100px", marginRight: "7px" }}
+            />
+            VERA
+          </h1>
+          <p className="hero-subtitle">
+            Nisum Virtual Evaluation & Recruitment Assistant
+          </p>
+          {/* <button className="primary pulse">Start Interview</button> */}
+        </div>
+      </section>
 
       {/* About Company */}
       <section className="about-company animate-slide-up">
-        <h2>About NISUM</h2>
+        <h2>About</h2>
         <p>
-          Nisum is a leading technology consulting partner based in Silicon Valley
-          that designs and builds custom digital commerce platforms. We specialize
-          in software development, digital strategy and transformation, insights
-          and analytics, business agility, and blockchain. Founded in 2000 with
-          the customer-centric motto “Building Success Together®,” we have
-          professionals across North America, Latin America, India, and Pakistan.
+          NVERA (Nisum Virtual Evaluation & Recruitment Assistant) is an AI-powered recruitment platform designed to streamline and enhance the hiring process. It leverages advanced algorithms and intelligent automation to assist recruiters in evaluating candidates efficiently, reducing manual effort, and ensuring a fair, data-driven selection process. From screening resumes to scheduling interviews and providing insightful analytics, NVERA empowers organizations to hire the right talent faster while maintaining a seamless candidate experience.
         </p>
         <p>
           As the preferred advisor to leading Fortune 500 brands, we help clients
@@ -102,23 +103,22 @@ export default function Home() {
 
       {/* Resume Upload Section - shown only after proceed */}
       {proceeded && (
-  <section className="resume-upload animate-fade-in">
-    <ResumeUpload setFile={setUploadedFile} />
-    <button
-      className={`primary ${uploadedFile ? "pulse-animation" : ""}`}
-      disabled={!uploadedFile} // enabled only when a file exists
-      style={{
-        marginTop: "20px",
-        opacity: uploadedFile ? 1 : 0.6,
-        cursor: uploadedFile ? "pointer" : "not-allowed",
-      }}
-      onClick={() => router.push("/interview/session")}
-    >
-      Next: Start Interview
-    </button>
-  </section>
-)}
-
+        <section className="resume-upload animate-fade-in">
+          <ResumeUpload setFile={setUploadedFile} />
+          <button
+            className={`primary ${uploadedFile ? "pulse-animation" : ""}`}
+            disabled={!uploadedFile} // enabled only when a file exists
+            style={{
+              marginTop: "20px",
+              opacity: uploadedFile ? 1 : 0.6,
+              cursor: uploadedFile ? "pointer" : "not-allowed",
+            }}
+            onClick={() => router.push("/interview/session")}
+          >
+            Next: Start Interview
+          </button>
+        </section>
+      )}
 
       {/* Footer */}
       <footer className="landing-footer animate-fade-in">

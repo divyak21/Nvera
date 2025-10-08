@@ -1,99 +1,46 @@
+// ChatPanel.tsx
 "use client";
-import { useState, useRef, useEffect } from "react";
+import { useEffect } from "react";
 
 export default function ChatPanel() {
-  const [messages, setMessages] = useState<{ from: string; text: string }[]>([
-    { from: "NVERA", text: "Welcome! Let's begin your interview." },
-  ]);
-  const [input, setInput] = useState("");
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-
-  // Auto-scroll to latest message
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
-
-  const sendMessage = () => {
-    if (!input.trim()) return;
-    setMessages((prev) => [...prev, { from: "Candidate", text: input }]);
-    setInput("");
-
-    // Simulated AI response
-    setTimeout(() => {
-      setMessages((prev) => [...prev, { from: "NVERA", text: "Thank you, noted." }]);
-    }, 800);
-  };
+    // Load Vapi widget script only once
+    const existingScript = document.getElementById("vapi-widget-script");
+    if (!existingScript) {
+      const script = document.createElement("script");
+      script.src = "https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js";
+      script.async = true;
+      script.type = "text/javascript";
+      script.id = "vapi-widget-script";
+      document.body.appendChild(script);
+    }
+  }, []);
 
   return (
-    <div
-      style={{
-        flex: 1,
-        display: "flex",
-        flexDirection: "column",
-        height: "100%",
-        backgroundColor: "#1f2937",
-        borderRadius: "12px",
-        padding: "12px",
-      }}
-    >
-      <h3 style={{ marginBottom: "10px" }}>Chat Panel</h3>
-
-      {/* Messages container */}
-      <div
-        style={{
-          flex: 1,
-          overflowY: "auto",
-          paddingRight: "5px",
-          display: "flex",
-          flexDirection: "column",
-          gap: "6px",
-        }}
-      >
-        {messages.map((msg, idx) => (
-          <div
-            key={idx}
-            style={{
-              textAlign: msg.from === "NVERA" ? "left" : "right",
-              padding: "6px 10px",
-              borderRadius: "8px",
-              backgroundColor: msg.from === "NVERA" ? "#3b82f6" : "#1cc972",
-              color: "white",
-              maxWidth: "80%",
-              alignSelf: msg.from === "NVERA" ? "flex-start" : "flex-end",
-            }}
-          >
-            <strong>{msg.from}:</strong> {msg.text}
-          </div>
-        ))}
-        <div ref={messagesEndRef} />
-      </div>
-
-      {/* Input area */}
-      <div style={{ display: "flex", gap: "6px", marginTop: "10px" }}>
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Type your answer..."
-          style={{
-            flex: 1,
-            padding: "8px",
-            borderRadius: "6px",
-            border: "1px solid #ccc",
-            outline: "none",
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") sendMessage();
-          }}
-        />
-        <button
-          className="primary"
-          onClick={sendMessage}
-          style={{ flexShrink: 0 }}
-        >
-          Send
-        </button>
-      </div>
+    <div style={{ width: "100%", height: "100%" }}>
+      <vapi-widget
+        public-key="de21bcd4-cc3c-4477-ac45-b0bee10cd8d1"
+        assistant-id="1838f45a-490c-4365-be5f-20e0d5f65c63"
+        mode="chat"
+        theme="dark"
+        base-bg-color="#000000"
+        accent-color="#090c37"
+        cta-button-color="#000000"
+        cta-button-text-color="#ffffff"
+        border-radius="large"
+        size="full"
+        position="bottom-right"
+        title="TALK WITH NVERA"
+        start-button-text="Start"
+        end-button-text="End Call"
+        chat-first-message="Hey, How can I help you today?"
+        chat-placeholder="Type your message..."
+        voice-show-transcript="true"
+        consent-required="true"
+        consent-title="Terms and conditions"
+        consent-content='By clicking "Agree," and each time I interact with this AI agent, I consent to the recording, storage, and sharing of my communications with third-party service providers, and as otherwise described in our Terms of Service.'
+        consent-storage-key="vapi_widget_consent"
+      ></vapi-widget>
     </div>
   );
 }

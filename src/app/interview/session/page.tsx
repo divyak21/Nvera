@@ -59,7 +59,7 @@ export default function Session() {
   return (
     <div
       style={{
-        minHeight: "100vh",
+        minHeight: "70vh",
         display: "flex",
         flexDirection: "column",
         padding: "20px",
@@ -68,15 +68,16 @@ export default function Session() {
         position: "relative",
       }}
     >
-      <header
-        style={{
-          textAlign: "center",
-          fontSize: "2rem",
-          fontWeight: "bold",
-          marginBottom: "20px",
-        }}
-      >
-        NVERA Interview
+      <header>
+        <h1 className="hero-title">
+            <img
+              src="https://www.nisum.com/hs-fs/hubfs/WP3%20-%20Home%20Page/wp3-%20%20business%20agility/Nisum-gif.gif?width=200&height=200&name=Nisum-gif.gif"
+              alt="Nisum Logo"
+              className="logo-in-title"
+              style={{ width: "90px", height: "100px", marginRight: "7px" }}
+            />
+            VERA - ai Interviewer
+          </h1>
       </header>
 
       <main
